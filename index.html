@@ -3,24 +3,42 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hello World with Typescript</title>
+    <meta name="description" content="Cinema seat manager dashboard" />
+    <title>Cinema Seat Manager</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
   </head>
-  <body class="min-h-screen bg-slate-100 text-slate-900">
-    <main class="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center gap-6 p-6">
-      <h1 class="text-4xl font-bold tracking-tight">Hello World with Typescript</h1>
+  <body class="min-h-screen bg-cinema-bg font-cinema-body text-slate-100">
+    <div id="app" class="mx-auto max-w-6xl p-4 md:p-6">
+      <header class="mb-8">
+        <h1 class="font-cinema-head text-3xl font-bold tracking-tight text-white md:text-4xl">
+          Cinema Seat Manager
+        </h1>
+        <p class="mt-2 text-slate-400">
+          Select seats, reserve selected seats, and find adjacent options with contextual or global matching.
+        </p>
+      </header>
 
-      <section class="w-full max-w-md overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-        <img
-          src="/rigo-baby.jpg"
-          alt="Hello Rigo"
-          class="h-64 w-full bg-slate-50 object-contain p-2"
-        />
-        <div class="p-5">
-          <h2 class="text-xl font-semibold text-slate-900">Hello Rigo</h2>
-          <p id="app" class="mt-2 text-sm text-slate-600"></p>
-        </div>
-      </section>
-    </main>
+      <main class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <section class="lg:col-span-2">
+          <div class="cinema-panel rounded-2xl p-5">
+            <h2 class="font-cinema-head text-lg font-semibold text-white">Seat grid</h2>
+            <div id="seat-grid" class="mt-4" aria-label="Seat grid"></div>
+            <div id="seat-legend" class="mt-4" aria-label="Seat legend"></div>
+          </div>
+        </section>
+
+        <aside class="space-y-6">
+          <div id="status-panel" aria-live="polite"></div>
+          <div id="controls-panel"></div>
+          <div id="feedback-area" role="status" aria-live="polite"></div>
+        </aside>
+      </main>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

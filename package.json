@@ -1,22 +1,26 @@
 {
-  "name": "typescript-hello",
+  "name": "cinema-seat-manager-web-ui",
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Hello World with Typescript using Vite and Tailwind CSS",
+  "description": "Cinema seat manager web UI with interactive booking and adjacent seat search",
   "scripts": {
     "start": "vite",
     "dev": "vite",
-    "console": "tsx src/main.ts",
+    "console": "tsx src/console.ts",
+    "test": "vitest run",
     "typecheck": "tsc --noEmit",
     "build": "tsc -b && vite build",
     "preview": "vite preview"
   },
   "devDependencies": {
-    "@tailwindcss/vite": "^4.2.1",
-    "tailwindcss": "^4.2.1",
-    "typescript": "^5.6.0",
-    "tsx": "^4.19.2",
-    "vite": "^5.4.0"
+    "@tailwindcss/vite": "^4.3.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "jsdom": "^29.1.1",
+    "tailwindcss": "^4.3.2",
+    "tsx": "^4.23.0",
+    "typescript": "^5.9.3",
+    "vite": "^8.1.4",
+    "vitest": "^4.1.10"
   }
 }

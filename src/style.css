@@ -1,1 +1,117 @@
 @import "tailwindcss";
+
+@theme {
+  --color-cinema-bg: #0b1120;
+  --color-cinema-panel: #151e32;
+  --color-cinema-amber: #f59e0b;
+  --color-cinema-amber-hover: #d97706;
+  --color-cinema-teal: #14b8a6;
+  --color-cinema-teal-dark: #0d9488;
+  --color-cinema-red: #ef4444;
+  --color-cinema-red-dark: #dc2626;
+
+  --font-cinema-head: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-cinema-body: "Inter", ui-sans-serif, system-ui, sans-serif;
+}
+
+@utility font-cinema-head {
+  font-family: var(--font-cinema-head);
+}
+
+@utility font-cinema-body {
+  font-family: var(--font-cinema-body);
+}
+
+@utility bg-cinema-bg {
+  background-color: var(--color-cinema-bg);
+}
+
+@utility bg-cinema-panel {
+  background-color: var(--color-cinema-panel);
+}
+
+@utility text-cinema-amber {
+  color: var(--color-cinema-amber);
+}
+
+@utility text-cinema-teal {
+  color: var(--color-cinema-teal);
+}
+
+@utility text-cinema-red {
+  color: var(--color-cinema-red);
+}
+
+@utility bg-cinema-amber {
+  background-color: var(--color-cinema-amber);
+}
+
+@utility bg-cinema-amber-hover {
+  background-color: var(--color-cinema-amber-hover);
+}
+
+@utility bg-cinema-teal {
+  background-color: var(--color-cinema-teal);
+}
+
+@utility bg-cinema-teal-dark {
+  background-color: var(--color-cinema-teal-dark);
+}
+
+@utility bg-cinema-red {
+  background-color: var(--color-cinema-red);
+}
+
+@utility bg-cinema-red-dark {
+  background-color: var(--color-cinema-red-dark);
+}
+
+@utility border-cinema-amber {
+  border-color: var(--color-cinema-amber);
+}
+
+@utility border-cinema-teal {
+  border-color: var(--color-cinema-teal);
+}
+
+@utility border-cinema-red {
+  border-color: var(--color-cinema-red);
+}
+
+@utility cinema-panel {
+  background-color: var(--color-cinema-panel);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+@utility seat-available {
+  border-color: var(--color-cinema-teal);
+  color: var(--color-cinema-teal);
+}
+
+.seat-available:hover:not(:disabled) {
+  background-color: color-mix(in srgb, var(--color-cinema-teal) 10%, transparent);
+}
+
+@utility seat-occupied {
+  border-color: var(--color-cinema-red);
+  background-color: var(--color-cinema-red);
+  color: #ffffff;
+}
+
+@utility seat-selected {
+  border-color: var(--color-cinema-teal);
+  background-color: var(--color-cinema-teal);
+  color: #ffffff;
+}
+
+@utility seat-adjacent {
+  border-color: var(--color-cinema-teal-dark);
+  background-color: color-mix(in srgb, var(--color-cinema-teal) 70%, transparent);
+  color: #ffffff;
+}
+
+/* Focus ring for keyboard navigation. */
+.seat-btn:focus-visible {
+  outline: 2px solid var(--color-cinema-amber);
+  outline-offset: 2px;
+}

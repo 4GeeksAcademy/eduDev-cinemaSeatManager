@@ -1,112 +1,46 @@
-# Hello World with Typescript
+# Cinema Seat Manager UI
 
-<!-- hide -->
-> By [@ehiber](https://github.com/ehiber) and contributors at [4Geeks Academy](https://4geeksacademy.com/)
+Interactive seat-booking UI for a cinema room with adjacent-seat search and scenario-driven state.
 
-[![build by developers](https://img.shields.io/badge/build_by-Developers-blue)](https://4geeks.com)
-[![twitter](https://img.shields.io/twitter/follow/4geeksacademy?style=social&logo=twitter)](https://twitter.com/4geeksacademy)
+## What this project does
 
-*Estas instrucciones estan disponibles en [espanol](./README.es.md).*
-<!-- endhide -->
-Start coding a TypeScript/HTML/CSS website in 30 seconds by opening this template using 4Geeks' [One-Click Coding](https://s.4geeks.com/start?repo=https://github.com/4GeeksAcademy/typescript-hello) or locally on your computer.
+- Renders an 8 rows x 10 seats room grid in the browser.
+- Loads predefined scenarios (`empty`, `partial`, `nearly-full`, `full`) from controls.
+- Lets users select multiple available seats, reserve all selected seats, and find adjacent seats with contextual fallbacks.
+- Keeps a simple feedback panel and live count summary.
+- Includes a deterministic console mode for the same core logic.
 
-## Before you begin
-
-Install the packages by typing:
+## Quick start
 
 ```bash
 npm install
-```
-
-## How do I run my website to see live changes?
-
-Type on the command line:
-
-```bash
 npm run start
 ```
 
-Then open your local URL in the browser (usually `http://localhost:5173`).
+Open the printed local URL (usually `http://localhost:5173`).
 
-## How do I run this in GitHub Codespaces?
-
-Run the same development server:
+## Scripts
 
 ```bash
-npm run start
+npm run start      # launch Vite dev server
+npm run test       # run Vitest suite
+npm run typecheck  # run TypeScript checks
+npm run build      # build for production
+npm run console    # run console demo with scenario output
 ```
 
-Vite is configured to listen on `0.0.0.0`, so Codespaces can detect and forward port `5173` automatically.
+## Structure
 
-## How do I run only the TypeScript check?
+- `index.html` - shell with `#app`, scenario controls, and feedback panel.
+- `src/main.ts` - bootstraps the app and handles safe fallback when the shell is missing.
+- `src/ui/*` - UI modules (`app`, `events`, `state`, `render`, `reporting`).
+- `src/cinema/*` - seat-domain logic and console scenario runner.
 
-Use this command to validate only TypeScript without starting Vite:
+## Notes
 
-```bash
-npm run typecheck
-```
+- The required 4Geeks challenge is fully satisfied by the deterministic console runner (`npm run console`).
+- The web UI is an extra project extension that exposes the same core logic interactively.
 
-## How do I run `main.ts` from the terminal?
-
-If you want to execute `./src/main.ts` directly and see `console.log` output in the terminal, run:
-
-```bash
-npm run console
-```
-
-This command is already wired to `./src/main.ts`.
-
-## Where do I write my code?
-
-It depends on the language:
-
-- `./src/main.ts` for TypeScript logic.
-- `./src/style.css` for styles (Tailwind CSS v4 is already imported).
-- `./index.html` for the HTML shell.
-
-You can add more files as needed, just make sure to import them from `main.ts`.
-
-Note: if you can see the "Hello Rigo" card and the message "If you can see this, Tailwind is working.", Tailwind is configured correctly.
-
-## Troubleshooting
-
-### I don't see my changes...
-
-Every time you change any file inside `./src`, the website refreshes automatically (hot reload).
-
-If changes still don't appear, refresh clearing cache:
-
-- Mac: `Cmd + Shift + R`
-- Windows/Linux: `Ctrl + Shift + R`
-
-## How do I include more images in my project?
-
-Add them inside `./public` and reference them in HTML using `/your-image-name.ext`.
-
-Example:
-
-```html
-<img src="/rigo-baby.jpg" alt="Rigo" />
-```
-
-## How do I include more TypeScript files?
-
-Add files into `./src` and import them from `main.ts`.
-
-Example:
-
-```ts
-import { myVar } from "./file2";
-```
-
-## How do I publish the website?
-
-This boilerplate is compatible with Vercel in one step.
-
-<!-- hide -->
-## Contributors
-
-This template was built as part of the [4Geeks Academy Coding Bootcamp](https://4geeksacademy.com/us/coding-bootcamp) by [ehiber](https://github.com/ehiber) and contributors. Find out more about our [AI Engineering Course](https://4geeksacademy.com/us/coding-bootcamps/ai-engineering), [Full Stack Developer Course](https://4geeksacademy.com/us/coding-bootcamps/part-time-full-stack-developer), and [Data Science Bootcamp](https://4geeksacademy.com/us/coding-bootcamps/datascience-machine-learning).
-
-You can find other templates and resources like this at the [school's GitHub page](https://github.com/4geeksacademy/).
-<!-- endhide -->
+- `main.ts` reports initialization errors through a dedicated failure-reporting path.
+- Scenario buttons are guarded so unknown or stale `data-scenario` values show an inline error instead of throwing.
+- Tests include DOM behavior, scenario loading, fallback handling, and state transitions.
