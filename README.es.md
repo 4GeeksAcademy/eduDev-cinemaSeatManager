@@ -1,111 +1,46 @@
-# Hola Mundo con Typescript
+# Cinema Seat Manager UI
 
-<!-- hide -->
-> Por [@ehiber](https://github.com/ehiber) y contribuidores de [4Geeks Academy](https://4geeksacademy.com/)
+Interfaz para gestionar asientos de una sala de cine con búsqueda de pares de asientos contiguos y escenarios predefinidos.
 
-[![build by developers](https://img.shields.io/badge/build_by-Developers-blue)](https://4geeks.com)
-[![twitter](https://img.shields.io/twitter/follow/4geeksacademy?style=social&logo=twitter)](https://twitter.com/4geeksacademy)
+## ¿Qué hace este proyecto?
 
-*These instructions are available in [english](./README.md).*
-<!-- endhide -->
+- Renderiza una grilla de sala con 8 filas x 10 asientos en el navegador.
+- Carga escenarios predefinidos (`empty`, `partial`, `nearly-full`, `full`) desde los controles.
+- Permite seleccionar varios asientos disponibles, reservar todos los seleccionados y encontrar pares contiguos con contexto.
+- Mantiene un panel de feedback y un contador de estado en vivo.
+- Incluye un modo de consola para ejecutar la lógica con salida determinística.
 
-Empieza a programar un sitio con TypeScript/HTML/CSS en 30 segundos abriendo esta plantilla con [One-Click Coding](https://s.4geeks.com/start?repo=https://github.com/4GeeksAcademy/typescript-hello) de 4Geeks o en tu computadora local.
-
-## Antes de empezar
-
-Instala los paquetes escribiendo:
+## Inicio rápido
 
 ```bash
 npm install
-```
-
-## Como ejecuto mi sitio para ver cambios en vivo?
-
-Escribe en la linea de comandos:
-
-```bash
 npm run start
 ```
 
-Luego abre la URL local en el navegador (normalmente `http://localhost:5173`).
+Abrí la URL local mostrada en consola (normalmente `http://localhost:5173`).
 
-## Como ejecuto esto en GitHub Codespaces?
-
-Usa el mismo servidor de desarrollo:
+## Scripts
 
 ```bash
-npm run start
+npm run start      # levantar servidor de desarrollo con Vite
+npm run test       # ejecutar tests con Vitest
+npm run typecheck  # validar tipos de TypeScript
+npm run build      # build de producción
+npm run console    # correr consola con escenarios
 ```
 
-Vite esta configurado para escuchar en `0.0.0.0`, asi que Codespaces puede detectar y redirigir automaticamente el puerto `5173`.
+## Estructura
 
-## Como ejecuto solo la validacion de TypeScript?
+- `index.html`: plantilla principal con `#app`, controles y panel de feedback.
+- `src/main.ts`: inicializa la app y muestra fallback seguro si falta el shell.
+- `src/ui/*`: módulos de UI (`app`, `events`, `state`, `render`, `reporting`).
+- `src/cinema/*`: lógica de dominio y runner de escenarios para consola.
 
-Usa este comando para validar solo TypeScript sin iniciar Vite:
+## Detalles
 
-```bash
-npm run typecheck
-```
+- El reto principal de 4Geeks se cumple íntegramente con el runner de consola (`npm run console`), que ejecuta la lógica en modo determinístico.
+- La interfaz web es una extensión adicional del proyecto para visualizar y practicar la misma lógica.
 
-## Como ejecuto `main.ts` desde la terminal?
-
-Si quieres ejecutar `./src/main.ts` directamente y ver la salida de `console.log` en la terminal, usa:
-
-```bash
-npm run console
-```
-
-Este comando ya viene conectado por defecto a `./src/main.ts`.
-
-## Donde escribo mi codigo?
-
-Depende del lenguaje:
-
-- `./src/main.ts` para la logica en TypeScript.
-- `./src/style.css` para estilos (Tailwind CSS v4 ya viene importado).
-- `./index.html` para el HTML base.
-
-Puedes agregar mas archivos cuando quieras, solo asegúrate de importarlos desde `main.ts`.
-
-Nota: si puedes ver la tarjeta de "Hello Rigo" y el mensaje "If you can see this, Tailwind is working.", entonces Tailwind esta configurado correctamente.
-
-## Solucion de problemas
-
-### No veo mis cambios...
-
-Cada vez que cambias cualquier archivo dentro de `./src`, el sitio se refresca automaticamente (hot reload).
-
-Si aun no ves cambios, recarga limpiando cache:
-
-- Mac: `Cmd + Shift + R`
-- Windows/Linux: `Ctrl + Shift + R`
-
-## Como incluyo mas imagenes en mi proyecto?
-
-Agregalas dentro de `./public` y referencialas en HTML con `/nombre-imagen.ext`.
-
-Ejemplo:
-
-```html
-<img src="/rigo-baby.jpg" alt="Rigo" />
-```
-
-## Como incluyo mas archivos TypeScript?
-
-Agrega archivos en `./src` e importalos desde `main.ts`.
-
-Ejemplo:
-
-```ts
-import { myVar } from "./file2";
-```
-
-## Como publico el sitio?
-
-Este boilerplate es compatible con Vercel en un solo paso.
-
-## Contribuidores
-
-Esta plantilla fue creada como parte del [Coding Bootcamp de 4Geeks Academy](https://4geeksacademy.com/us/coding-bootcamp) por [ehiber](https://github.com/ehiber) y otros contribuidores. Conoce mas sobre nuestro [AI Engineering Course](https://4geeksacademy.com/us/coding-bootcamps/ai-engineering), [Full Stack Developer Course](https://4geeksacademy.com/us/coding-bootcamps/part-time-full-stack-developer), y [Data Science Bootcamp](https://4geeksacademy.com/us/coding-bootcamps/datascience-machine-learning).
-
-Puedes encontrar otras plantillas y recursos como este en la [pagina de GitHub de la escuela](https://github.com/4geeksacademy/).
+- Los errores de inicio de la app se reportan por una ruta de diagnóstico estable.
+- Los botones de escenario validan `data-scenario` para evitar errores ante valores obsoletos.
+- Los tests cubren comportamiento DOM, carga de escenarios, fallback y transiciones de estado.
